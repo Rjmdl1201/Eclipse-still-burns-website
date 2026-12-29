@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monographs | eclipse still burns | Photography by RAJU MANDAL</title>
+    <meta name="description" content="A minimalist, high-end editorial photography portfolio featuring the works of Raju Mandal.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+    <meta name="theme-color" content="#ffffff">
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --offblack: #111111;
+            --paper: #FFFFFF;
+            --font: 'Bahnschrift', 'Neue Haas Grotesk', 'Segoe UI', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        /* --- ENHANCED PAPER GRAIN BACKGROUND --- */
+        body {
+            background-color: var(--paper);
+            color: var(--offblack);
+            font-family: var(--font);
+            opacity: 0;
+            transition: opacity 0.6s ease; 
+        }
+        body.fade-in { opacity: 1; }
+        
+        a { text-decoration: none; color: inherit; transition: opacity 0.3s ease; }
+        a:hover { opacity: 0.6; }
+        button { background: none; border: none; cursor: pointer; color: inherit; }
+        img { display: block; width: 100%; height: auto; }
+        .hidden { display: none !important; }
+
+        /* --- HEADER NAVIGATION (FLEXBOX RESTORED) --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 50;
+            background: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        @media (min-width: 768px) {
+            header { padding: 1.25rem 3rem; }
+        }
+        
+        .brand { font-size: 1rem; letter-spacing: 0.1em; font-weight: 500; text-transform: lowercase; z-index: 51; }
+        @media (min-width: 768px) { .brand { font-size: 1.25rem; } }
+        
+        /* Hidden on mobile, Absolute True Center on Desktop */
+        .nav-links { display: none; }
+        @media (min-width: 900px) {
+            .nav-links { 
+                display: flex; gap: 2rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.2em; 
+                position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            }
+        }
+        .nav-links a { padding-bottom: 2px; }
+        .nav-links a.active { border-bottom: 1px solid var(--offblack); }
+        
+        .icons { display: flex; gap: 1rem; align-items: center; z-index: 51; }
+        @media (min-width: 768px) { .icons { gap: 1.5rem; } }
+        
+        .menu-btn { display: block; }
+        @media (min-width: 900px) { .menu-btn { display: none; } }
+
+        #mobile-nav {
+            position: fixed; top: 70px; left: 0; width: 100%; background: #fff;
+            border-bottom: 1px solid rgba(17,17,17,0.1); display: none; flex-direction: column; text-align: center; z-index: 45;
+        }
+        #mobile-nav.open { display: flex; }
+        #mobile-nav a { padding: 1.25rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; }
+
+        header { height: 70px; }
+        main { padding: 78px 8px 8px; }
+        /* brick rows: each photo's width follows its own shape, so nothing is cropped */
+        #grid { display: flex; flex-wrap: wrap; gap: 8px; --row: 140px; }
+        @media (min-width: 900px) { #grid { --row: 248px; } }
+        #grid button { flex: var(--r) var(--r) calc(var(--row) * var(--r)); min-width: 0; padding: 0; }
+        #grid img { aspect-ratio: var(--r); }
+        #grid::after { content: ""; flex: 1000 1 0; }
+        h1 { text-align: center; font-size: 1.25rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; margin: 2rem 0; }
+        .back { display: inline-block; margin: 1.5rem 0 0 0.5rem; font-size: 0.8rem; }
+        #albums { display: grid; gap: 2.5rem; max-width: 1200px; margin: 0 auto; padding: 0 1rem 3rem; }
+        @media (min-width: 768px) { #albums { grid-template-columns: repeat(3, 1fr); } }
+        #albums img, #albums .box { aspect-ratio: 1; object-fit: cover; background: #f2f2f2; }
+        #albums span { display: block; margin-top: 0.75rem; font-size: 0.9rem; }
+        #view { position: fixed; inset: 0; z-index: 100; background: #fff; display: none; touch-action: pinch-zoom; }
+        #view.open { display: block; }
+        #view img { width: 100%; height: 100%; object-fit: contain; padding: 3.5rem 1rem; }
+        #view button { position: absolute; font-size: 1.75rem; padding: 0.75rem 1rem; }
+        #close { top: 0; right: 0; }
+        #prev, #next { top: 50%; transform: translateY(-50%); }
+        #prev { left: 0; } #next { right: 0; }
+        #view img { cursor: pointer; }
+        #grid button { animation: rise 0.9s cubic-bezier(0.2, 1, 0.3, 1) both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+        html { scroll-behavior: auto; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand"><a href="index.html">eclipse still burns</a></div>
+        <nav class="nav-links">
+            <a href="photographs.html">Photographs</a>
+            <a href="monographs.html" class="active">Monographs</a>
+            <a href="prints.html">Prints</a>
+            <a href="index.html#about">About</a>
+        </nav>
+        <div class="icons">
+            <a href="https://instagram.com/eclipsestillburns/" target="_blank" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+            <a href="mailto:rjmdl.slg@gmail.com" aria-label="Email">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </a>
+            <button id="menu-btn" class="menu-btn" aria-label="Menu">
+                <svg id="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="8" x2="21" y2="8"></line>
+                    <line x1="3" y1="16" x2="21" y2="16"></line>
+                </svg>
+                <svg id="icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="5" x2="19" y2="19"></line>
+                    <line x1="19" y1="5" x2="5" y2="19"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <nav id="mobile-nav">
+        <a href="photographs.html">Photographs</a>
+        <a href="monographs.html" class="active">Monographs</a>
+        <a href="prints.html">Prints</a>
+        <a href="index.html#about">About</a>
+    </nav>
+
+    <main>
+        <a class="back hidden" href="monographs.html">&larr; All monographs</a>
+        <h1>Monographs</h1>
+        <div id="albums"></div>
+        <div id="grid"></div>
+    </main>
+
+    <div id="view" role="dialog" aria-label="Photograph">
+        <img alt="Photograph by Raju Mandal">
+        <button id="close" aria-label="Close">&times;</button>
+        <button id="prev" aria-label="Previous">&lsaquo;</button>
+        <button id="next" aria-label="Next">&rsaquo;</button>
+    </div>
+
+    <script>
+    document.body.classList.add('fade-in');
+    const $ = id => document.getElementById(id);
+    $('menu-btn').addEventListener('click', () => {
+        const open = $('mobile-nav').classList.toggle('open');
+        $('icon-menu').classList.toggle('hidden', open);
+        $('icon-close').classList.toggle('hidden', !open);
+    });
+
+    const view = $('view'), big = view.querySelector('img'), photos = [];
+    let current = 0;
+    const open = n => {
+        current = (n + photos.length) % photos.length;
+        big.src = photos[current];
+        view.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    };
+    const close = () => { view.classList.remove('open'); document.body.style.overflow = ''; };
+    $('close').onclick = close;
+    // left half of the screen goes back, right half goes forward
+    view.addEventListener('click', e => {
+        if (!e.target.closest('button')) open(current + (e.clientX < window.innerWidth / 2 ? -1 : 1));
+    });
+    $('prev').onclick = () => open(current - 1);
+    $('next').onclick = () => open(current + 1);
+    document.addEventListener('keydown', e => {
+        if (!view.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') open(current - 1);
+        if (e.key === 'ArrowRight') open(current + 1);
+    });
+    let x = null;
+    view.addEventListener('touchstart', e => x = e.touches.length === 1 ? e.touches[0].clientX : null, { passive: true });
+    view.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - x;
+        if (x !== null && Math.abs(dx) > 50 && (!window.visualViewport || visualViewport.scale <= 1)) open(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // Eased wheel scrolling for mouse and trackpad (phones already scroll smoothly)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let target = 0, pos = 0, moving = false, last = 0;
+        const step = now => {
+            if (view.classList.contains('open')) { moving = false; return; }
+            const dt = Math.min(now - last, 50); last = now;
+            pos += (target - pos) * (1 - Math.exp(-dt / 140));
+            const done = Math.abs(target - pos) < 0.5;
+            window.scrollTo(0, done ? target : pos);
+            if (done) moving = false; else requestAnimationFrame(step);
+        };
+        window.addEventListener('wheel', e => {
+            if (e.ctrlKey || view.classList.contains('open')) return;
+            e.preventDefault();
+            if (!moving) target = pos = window.scrollY;
+            const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
+            const max = document.documentElement.scrollHeight - innerHeight;
+            target = Math.max(0, Math.min(max, target + e.deltaY * unit));
+            if (!moving) { moving = true; last = performance.now(); requestAnimationFrame(step); }
+        }, { passive: false });
+    }
+
+    // Finds images/1.jpg, 2.jpg, 3.jpg ... so new numbered photos appear by themselves
+    const load = src => new Promise((ok, fail) => {
+        const img = new Image();
+        img.onload = () => ok(img); img.onerror = fail; img.src = src;
+    });
+    const find = async name => {
+        for (const ext of ['jpg', 'jpeg', 'JPG', 'png', 'webp']) {
+            try { return await load(`images/${name}.${ext}`); } catch (e) {}
+        }
+        return null;
+    };
+    // Each series: the name shown, and the file name its images start with
+    const SERIES = {
+        adropintheocean: 'A drop in the ocean',
+        monochrome: 'Monochrome',
+        wherethefogsettles: 'Where the fog settles'
+    };
+    const slug = new URLSearchParams(location.search).get('series');
+
+    if (SERIES[slug]) {
+        document.querySelector('h1').textContent = SERIES[slug];
+        document.querySelector('.back').classList.remove('hidden');
+        document.title = `${SERIES[slug]} | eclipse still burns`;
+        (async () => {
+            for (let start = 1; ; start += 10) {
+                const group = (await Promise.all(Array.from({ length: 10 }, (_, k) => find(slug + (start + k))))).filter(Boolean);
+                if (!group.length) break;
+                group.forEach(img => {
+                    const n = photos.push(img.src) - 1;
+                    const btn = document.createElement('button');
+                    btn.style.setProperty('--r', img.naturalWidth / img.naturalHeight);
+                    img.alt = `${SERIES[slug]}, ${n + 1}`;
+                    btn.append(img);
+                    btn.onclick = () => open(n);
+                    $('grid').append(btn);
+                });
+            }
+            if (!photos.length) $('grid').textContent = 'Photographs coming soon';
+        })();
+    } else {
+        Object.entries(SERIES).forEach(([key, name]) => {
+            const card = document.createElement('a');
+            card.href = `monographs.html?series=${key}`;
+            card.innerHTML = `<div class="box"></div><span>${name}</span>`;
+            $('albums').append(card);
+            find(`${key}thumb`).then(img => {
+                if (!img) return;
+                img.alt = name;
+                card.firstElementChild.replaceWith(img);
+            });
+        });
+    }
+    </script>
+</body>
+</html>
