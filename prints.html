@@ -72,16 +72,31 @@
         #mobile-nav.open { display: flex; }
         #mobile-nav a { padding: 1.25rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; }
 
-        html { scroll-padding-top: 80px; }
-        main { max-width: 1200px; margin: 0 auto; padding: 100px 1.25rem 4rem; }
-        .jump { display: flex; justify-content: center; gap: 2rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; }
-        h2 { font-size: 1.1rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.2em; margin: 3.5rem 0 1.5rem; }
-        .shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2rem 1rem; }
-        @media (min-width: 768px) { .shop { grid-template-columns: repeat(3, 1fr); gap: 3rem 2rem; } }
-        .item { text-align: left; font: inherit; align-self: start; }
-        .pic { aspect-ratio: 4 / 5; background: #f4f4f4; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #777; }
-        .pic img { width: 100%; height: 100%; object-fit: contain; }
-        .item b, .item small { display: block; font-weight: 400; margin-top: 0.5rem; }
+        main { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; max-width: 1500px; margin: 0 auto; padding: 100px 2rem 3rem; }
+        #cats { position: sticky; top: 100px; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-left: 2vw; }
+        #cats button { font: inherit; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.45; padding-bottom: 4px; border-bottom: 1px solid transparent; text-align: left; }
+        #cats button.active { opacity: 1; border-bottom-color: #111; }
+        #shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-content: start; max-width: 900px; width: 100%; }
+        #soon { grid-column: 1 / -1; aspect-ratio: 3 / 1; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 0.2em; background: #f4f4f4; }
+        .item { text-align: left; font: inherit; align-self: start; min-width: 0; }
+        .pic { aspect-ratio: 1; overflow: hidden; background: #f4f4f4; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; text-align: center; color: #777; }
+        .pic img { width: 100%; height: 100%; object-fit: cover; }
+        #d-pic img { object-fit: contain; }
+        .item b, .item small { display: block; font-weight: 400; margin-top: 0.4rem; font-size: 0.85rem; }
+        @media (max-width: 767px) {
+            main { grid-template-columns: 1fr; gap: 1.5rem; padding: 90px 0.75rem 2rem; }
+            #cats { position: static; flex-direction: row; justify-content: center; gap: 1.25rem; padding: 0; }
+            #cats button { font-size: 0.75rem; letter-spacing: 0.1em; }
+            #shop { gap: 0.5rem; }
+            .item b, .item small { font-size: 0.7rem; }
+        }
+        #stage { position: relative; touch-action: pan-y; }
+        .arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.85); font-size: 1.75rem; padding: 0.25rem 0.75rem; }
+        #s-prev { left: 0; } #s-next { right: 0; }
+        #thumbs { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.75rem; }
+        #thumbs button { width: 64px; border: 1px solid #ddd; padding: 2px; }
+        #thumbs button.active { border-color: #000; }
+        #thumbs .pic { font-size: 0.55rem; }
         dialog { margin: auto; width: min(900px, 94vw); max-height: 90vh; border: 1px solid #ddd; padding: 1.25rem; color: inherit; }
         dialog::backdrop { background: rgba(0,0,0,0.5); }
         #close { display: block; margin-left: auto; font-size: 1.5rem; }
@@ -138,15 +153,21 @@
     </nav>
 
     <main>
-        <nav class="jump"><a href="#photo-prints">Photo Prints</a><a href="#wearables">Wearables</a></nav>
-        <section id="photo-prints"><h2>Photo Prints</h2><div class="shop"></div></section>
-        <section id="wearables"><h2>Wearables</h2><div class="shop"></div></section>
+        <nav id="cats" aria-label="Categories"></nav>
+        <div id="shop"></div>
     </main>
 
     <dialog id="product">
         <button id="close" aria-label="Close">&times;</button>
         <div class="detail">
-            <div class="pic" id="d-pic"></div>
+            <div>
+                <div id="stage">
+                    <div class="pic" id="d-pic"></div>
+                    <button class="arrow" id="s-prev" aria-label="Previous picture">&lsaquo;</button>
+                    <button class="arrow" id="s-next" aria-label="Next picture">&rsaquo;</button>
+                </div>
+                <div id="thumbs"></div>
+            </div>
             <div>
                 <h3 id="d-name"></h3>
                 <p id="d-price"></p>
@@ -177,17 +198,13 @@
         facts: ['Archival pigment print', 'Matte fine art paper', 'Signed on the back', 'Unframed, shipped flat or rolled'] };
     const TEE = { sizes: [['S', 799], ['M', 799], ['L', 799], ['XL', 849]],
         facts: ['100% cotton, 180 GSM', 'Regular unisex fit', 'Wash inside out in cold water'] };
+    const BOOK = { sizes: [['Paperback', 999]], facts: [] };
     const SHOP = {
-        'photo-prints': [
-            { ...PRINT, image: 'print1', name: 'Seas', about: 'Open water and quiet light.' },
-            { ...PRINT, image: 'print2', name: 'Embed', about: 'A close, held moment.' },
-            { ...PRINT, image: 'print3', name: 'Still Water', about: 'A surface at rest.' }
-        ],
-        'wearables': [
-            { ...TEE, image: 'wear1', name: 'Eclipse Tee', about: 'A soft everyday tee carrying the eclipse mark.' },
-            { ...TEE, image: 'wear2', name: 'Untethered Tee', about: 'Untethered, in the light.' },
-            { image: 'wear3', name: 'Canvas Tote', about: 'A roomy tote for books, lenses and daily things.',
-              sizes: [['One size', 499]], facts: ['Heavy cotton canvas', '38 x 42 cm', 'Spot clean or cold wash'] }
+        'Photo Prints': [1, 2, 3, 4, 5, 6].map(n => ({ ...PRINT, image: `photoprint${n}`, name: `Photo Print ${n}`, about: 'A photograph from eclipse still burns.' })),
+        // Add books like this: { ...BOOK, image: 'book1', name: 'Title', about: '...' }
+        'Books': [],
+        'Merchandise': [
+            { ...TEE, image: 'merch1', shots: 3, name: 'Eclipse Tee', about: 'A soft everyday tee from eclipse still burns.' }
         ]
     };
 
@@ -197,10 +214,41 @@
         let t = 0;
         img.alt = item.name;
         img.onload = () => box.replaceChildren(img);
-        img.onerror = () => { if (++t < types.length) img.src = `images/${item.image}.${types[t]}`; };
+        img.onerror = () => { if (++t < types.length) img.src = `Product%20images/${item.image}.${types[t]}`; };
         box.textContent = 'Image coming soon';
-        img.src = `images/${item.image}.${types[0]}`;
+        img.src = `Product%20images/${item.image}.${types[0]}`;
     };
+
+    // Carousel: merch1 with shots: 3 uses merch1.1, merch1.2, merch1.3
+    let shots = [], shot = 0;
+    const slideTo = n => {
+        shot = (n + shots.length) % shots.length;
+        photo($('d-pic'), { image: shots[shot], name: item.name });
+        [...$('thumbs').children].forEach((t, i) => t.classList.toggle('active', i === shot));
+    };
+    const gallery = () => {
+        shots = item.shots ? Array.from({ length: item.shots }, (_, i) => `${item.image}.${i + 1}`) : [item.image];
+        const many = shots.length > 1;
+        $('s-prev').classList.toggle('hidden', !many);
+        $('s-next').classList.toggle('hidden', !many);
+        $('thumbs').replaceChildren(...(many ? shots.map((name, i) => {
+            const t = document.createElement('button');
+            t.setAttribute('aria-label', `Picture ${i + 1}`);
+            t.innerHTML = '<div class="pic"></div>';
+            t.onclick = () => slideTo(i);
+            photo(t.firstElementChild, { image: name, name: item.name });
+            return t;
+        }) : []));
+        slideTo(0);
+    };
+    $('s-prev').onclick = () => slideTo(shot - 1);
+    $('s-next').onclick = () => slideTo(shot + 1);
+    let startX = 0;
+    $('stage').addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+    $('stage').addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (shots.length > 1 && Math.abs(dx) > 40) slideTo(shot + (dx < 0 ? 1 : -1));
+    }, { passive: true });
 
     let item;
     const update = () => {
@@ -218,7 +266,7 @@
         $('d-facts').replaceChildren(...item.facts.map(f => Object.assign(document.createElement('li'), { textContent: f })));
         $('size').replaceChildren(...item.sizes.map(([s, p], n) => new Option(`${s} (${rupees(p)})`, n)));
         $('qty').value = 1;
-        photo($('d-pic'), item);
+        gallery();
         update();
         $('product').showModal();
     };
@@ -227,16 +275,27 @@
     $('close').onclick = () => $('product').close();
     $('product').addEventListener('click', e => { if (e.target === $('product')) $('product').close(); });
 
-    for (const [section, items] of Object.entries(SHOP)) {
+    const pick = category => {
+        document.querySelectorAll('#cats button').forEach(b => b.classList.toggle('active', b.textContent === category));
+        const items = SHOP[category];
+        $('shop').replaceChildren();
+        if (!items.length) $('shop').innerHTML = '<p id="soon">Coming soon</p>';
         items.forEach(it => {
             const card = document.createElement('button');
             card.className = 'item';
             card.innerHTML = `<div class="pic"></div><b>${it.name}</b><small>From ${rupees(it.sizes[0][1])}</small>`;
             card.onclick = () => show(it);
-            document.querySelector(`#${section} .shop`).append(card);
-            photo(card.firstElementChild, it);
+            $('shop').append(card);
+            photo(card.firstElementChild, it.shots ? { image: `${it.image}.1`, name: it.name } : it);
         });
-    }
+    };
+    Object.keys(SHOP).forEach(category => {
+        const b = document.createElement('button');
+        b.textContent = category;
+        b.onclick = () => pick(category);
+        $('cats').append(b);
+    });
+    pick('Photo Prints');
     </script>
 </body>
 </html>
